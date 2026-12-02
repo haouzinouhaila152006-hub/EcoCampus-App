@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : activity_detail_signalement.xml
+ Description : Détail d'un signalement (TableLayout pour les informations)
+ Responsable(s) :
+  - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/ivPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="@drawable/bg_card"
+                android:contentDescription="@string/cd_photo"
+                android:padding="2dp"
+                android:scaleType="center"
+                android:src="@drawable/ic_photo" />
+
+            <TextView
+                android:id="@+id/tvTitre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/texte_principal"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatut"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_badge"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/blanc"
+                android:textStyle="bold" />
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:padding="12dp"
+                android:shrinkColumns="1"
+                android:stretchColumns="1">
+
+                <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:text="@string/label_categorie" android:textStyle="bold" android:paddingEnd="12dp" />
+                    <TextView android:id="@+id/tvCategorie" />
+                </TableRow>
+
+                <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:text="@string/label_batiment" android:textStyle="bold" android:paddingEnd="12dp" />
+                    <TextView android:id="@+id/tvBatiment" />
+                </TableRow>
+
+                <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:text="@string/label_priorite" android:textStyle="bold" android:paddingEnd="12dp" />
+                    <TextView android:id="@+id/tvPriorite" />
+                </TableRow>
+
+                <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:text="@string/label_date" android:textStyle="bold" android:paddingEnd="12dp" />
+                    <TextView android:id="@+id/tvDate" />
+                </TableRow>
+
+                <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:text="@string/label_auteur" android:textStyle="bold" android:paddingEnd="12dp" />
+                    <TextView android:id="@+id/tvAuteur" />
+                </TableRow>
+            </TableLayout>
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_description" />
+
+            <TextView
+                android:id="@+id/tvDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte_principal" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_interventions" />
+
+            <TextView
+                android:id="@+id/tvInterventions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="4dp"
+                android:padding="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnCarte"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_carte" />
+
+                <Button
+                    android:id="@+id/btnPartager"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/partager" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPlanifier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_planifier" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : colors.xml
+ Description : Palette de couleurs de l'application (thème vert écologique)
+ Responsable(s) :
+  - Nom Prénom
+-->
+<resources>
+    <color name="primary">#2E7D32</color>
+    <color name="primary_dark">#1B5E20</color>
+    <color name="primary_light">#81C784</color>
+    <color name="secondary">#00897B</color>
+    <color name="fond">#F1F8E9</color>
+    <color name="carte">#FFFFFF</color>
+    <color name="bordure">#C5E1A5</color>
+    <color name="texte_principal">#1B1B1B</color>
+    <color name="texte_secondaire">#5F6B5F</color>
+    <color name="blanc">#FFFFFF</color>
+    <color name="erreur">#C62828</color>
+
+    <color name="statut_ouvert">#E53935</color>
+    <color name="statut_en_cours">#FB8C00</color>
+    <color name="statut_resolu">#43A047</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

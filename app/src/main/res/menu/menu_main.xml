@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : menu_main.xml
+ Description : Menu d'options commun (Toolbar)
+ Responsable(s) :
+  - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_eco_info"
+        android:title="@string/menu_eco_info"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_a_propos"
+        android:title="@string/menu_a_propos"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_deconnexion"
+        android:title="@string/deconnexion"
+        app:showAsAction="never" />
+</menu>

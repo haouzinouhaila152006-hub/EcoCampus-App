@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : activity_login.xml
+ Description : Interface graphique de connexion (ScrollView + LinearLayout)
+ Responsable(s) :
+  - Nom Prénom
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="24dp"
+            android:contentDescription="@string/cd_logo"
+            android:src="@drawable/ic_leaf" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/primary_dark"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="@string/slogan"
+            android:textColor="@color/texte_secondaire" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/EcoLabel"
+                android:layout_marginTop="0dp"
+                android:text="@string/label_email" />
+
+            <EditText
+                android:id="@+id/etEmail"
+                style="@style/EcoInput"
+                android:autofillHints="emailAddress"
+                android:hint="@string/hint_email"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_mot_de_passe" />
+
+            <EditText
+                android:id="@+id/etMotDePasse"
+                style="@style/EcoInput"
+                android:autofillHints="password"
+                android:hint="@string/hint_mot_de_passe"
+                android:inputType="textPassword" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_profil" />
+
+            <RadioGroup
+                android:id="@+id/rgProfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkedButton="@+id/rbEtudiant"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbEtudiant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_etudiant" />
+
+                <RadioButton
+                    android:id="@+id/rbAgent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_agent" />
+            </RadioGroup>
+
+            <CheckBox
+                android:id="@+id/cbSeSouvenir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/se_souvenir" />
+
+            <Button
+                android:id="@+id/btnConnexion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/se_connecter" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

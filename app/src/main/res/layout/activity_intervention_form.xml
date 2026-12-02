@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : activity_intervention_form.xml
+ Description : Formulaire de planification / mise à jour d'une intervention
+ Responsable(s) :
+  - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvSignalementConcerne"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:padding="12dp"
+                android:textColor="@color/texte_principal"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_agent" />
+
+            <Spinner
+                android:id="@+id/spAgent"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_date_heure" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnDateIntervention"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_date" />
+
+                <Button
+                    android:id="@+id/btnHeureIntervention"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_heure" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_statut" />
+
+            <RadioGroup
+                android:id="@+id/rgStatut"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbPlanifiee"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/statut_planifiee" />
+
+                <RadioButton
+                    android:id="@+id/rbEnCours"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/statut_en_cours" />
+
+                <RadioButton
+                    android:id="@+id/rbTerminee"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/statut_terminee" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_commentaire" />
+
+            <EditText
+                android:id="@+id/etCommentaire"
+                style="@style/EcoInput"
+                android:gravity="top|start"
+                android:hint="@string/hint_commentaire"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+
+            <Button
+                android:id="@+id/btnValider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/valider" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

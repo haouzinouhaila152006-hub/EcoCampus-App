@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : menu_popup_signalement.xml
+ Description : PopupMenu associé à chaque ligne de la liste des signalements
+ Responsable(s) :
+  - Nom Prénom
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/popup_modifier"
+        android:title="@string/modifier" />
+    <item
+        android:id="@+id/popup_supprimer"
+        android:title="@string/supprimer" />
+</menu>

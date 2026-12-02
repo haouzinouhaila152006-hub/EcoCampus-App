@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : strings.xml
+ Description : Textes centralisés de l'application
+ Responsable(s) :
+  - Nom Prénom
+-->
+<resources>
+    <string name="app_name">EcoCampus</string>
+    <string name="slogan">Signalons ensemble, agissons pour un campus durable</string>
+
+    <!-- Commun -->
+    <string name="ok">OK</string>
+    <string name="oui">Oui</string>
+    <string name="annuler">Annuler</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="modifier">Modifier</string>
+    <string name="partager">Partager</string>
+    <string name="erreur_champ_obligatoire">Ce champ est obligatoire</string>
+    <string name="cd_logo">Logo EcoCampus</string>
+    <string name="cd_photo">Photo du problème</string>
+    <string name="cd_plus">Plus d\'actions</string>
+    <string name="cd_ajouter">Ajouter un signalement</string>
+    <string name="cd_icone">Icône de catégorie</string>
+
+    <!-- Menu d'options -->
+    <string name="menu_eco_info">Qualité de l\'air</string>
+    <string name="menu_a_propos">À propos</string>
+    <string name="deconnexion">Déconnexion</string>
+    <string name="deconnexion_confirmation">Voulez-vous vraiment vous déconnecter ?</string>
+    <string name="a_propos_titre">À propos d\'EcoCampus</string>
+    <string name="a_propos_message">EcoCampus permet de signaler les problèmes écologiques du campus (déchets, fuites, gaspillage d\'énergie…) et de suivre les interventions des équipes techniques.\n\nProjet du module Développement Mobile – EMSI 2026-2027.</string>
+
+    <!-- Login -->
+    <string name="label_email">E-mail</string>
+    <string name="hint_email">prenom.nom@emsi-edu.ma</string>
+    <string name="label_mot_de_passe">Mot de passe</string>
+    <string name="hint_mot_de_passe">6 caractères minimum</string>
+    <string name="label_profil">Je suis :</string>
+    <string name="profil_etudiant">Étudiant / Personnel</string>
+    <string name="profil_agent">Agent technique</string>
+    <string name="se_souvenir">Se souvenir de moi</string>
+    <string name="se_connecter">Se connecter</string>
+    <string name="erreur_email">Adresse e-mail invalide</string>
+    <string name="erreur_mot_de_passe">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="bienvenue">Bienvenue %1$s !</string>
+
+    <!-- Accueil -->
+    <string name="bonjour">Bonjour %1$s 🌿</string>
+    <string name="stat_ouverts">Ouverts</string>
+    <string name="stat_en_cours">En cours</string>
+    <string name="stat_resolus">Résolus</string>
+    <string name="acces_rapides">Accès rapides</string>
+    <string name="btn_nouveau_signalement">Nouveau signalement</string>
+    <string name="btn_signalements">Signalements</string>
+    <string name="btn_interventions">Interventions</string>
+    <string name="btn_eco_info">Qualité de l\'air</string>
+
+    <!-- Liste des signalements -->
+    <string name="titre_signalements">Signalements</string>
+    <string name="label_filtre">Statut :</string>
+    <string name="liste_vide">Aucun signalement pour ce filtre.</string>
+    <string name="categorie_batiment">%1$s • %2$s</string>
+    <string name="date_priorite">%1$s • Priorité %2$s</string>
+    <string name="supprimer_confirmation">Supprimer définitivement le signalement « %1$s » et ses interventions ?</string>
+    <string name="signalement_supprime">Signalement supprimé</string>
+    <plurals name="nb_signalements">
+        <item quantity="one">%d signalement</item>
+        <item quantity="other">%d signalements</item>
+    </plurals>
+
+    <!-- Formulaire signalement -->
+    <string name="titre_nouveau_signalement">Nouveau signalement</string>
+    <string name="titre_modifier_signalement">Modifier le signalement</string>
+    <string name="photo_ajouter">Touchez pour prendre une photo</string>
+    <string name="photo_changer">Touchez pour changer la photo</string>
+    <string name="label_titre">Titre</string>
+    <string name="hint_titre">Ex : Poubelle de tri pleine</string>
+    <string name="label_categorie">Catégorie</string>
+    <string name="label_batiment">Lieu / bâtiment</string>
+    <string name="label_priorite">Priorité</string>
+    <string name="priorite_basse">Basse</string>
+    <string name="priorite_moyenne">Moyenne</string>
+    <string name="priorite_haute">Haute</string>
+    <string name="label_description">Description</string>
+    <string name="hint_description">Décrivez le problème constaté…</string>
+    <string name="label_date">Date du constat</string>
+    <string name="btn_choisir_date">Choisir</string>
+    <string name="cb_notifier">Me notifier de l\'avancement</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="enregistrer_modifications">Enregistrer les modifications</string>
+    <string name="erreur_titre">Le titre doit contenir au moins 3 caractères</string>
+    <string name="erreur_priorite">Veuillez choisir une priorité</string>
+    <string name="erreur_date">Veuillez choisir une date</string>
+    <string name="erreur_pas_de_camera">Aucune application appareil photo disponible</string>
+    <string name="erreur_photo">Impossible d\'enregistrer la photo</string>
+    <string name="signalement_ajoute">Signalement enregistré, merci !</string>
+    <string name="signalement_modifie">Signalement modifié</string>
+
+    <!-- Détail -->
+    <string name="titre_detail">Détail du signalement</string>
+    <string name="label_auteur">Auteur</string>
+    <string name="label_interventions">Interventions</string>
+    <string name="aucune_intervention">Aucune intervention planifiée pour le moment.</string>
+    <string name="btn_carte">Voir sur la carte</string>
+    <string name="btn_planifier">Planifier une intervention</string>
+    <string name="signalement_introuvable">Signalement introuvable</string>
+    <string name="partage_texte">[EcoCampus] %1$s\nLieu : %2$s\nStatut : %3$s\n%4$s</string>
+
+    <!-- Intervention -->
+    <string name="titre_planifier_intervention">Planifier une intervention</string>
+    <string name="titre_maj_intervention">Mise à jour de l\'intervention</string>
+    <string name="signalement_concerne">Signalement : %1$s\n%2$s</string>
+    <string name="label_agent">Agent / équipe affecté(e)</string>
+    <string name="label_date_heure">Date et heure</string>
+    <string name="btn_date">Date</string>
+    <string name="btn_heure">Heure</string>
+    <string name="label_statut">Statut</string>
+    <string name="statut_planifiee">Planifiée</string>
+    <string name="statut_en_cours">En cours</string>
+    <string name="statut_terminee">Terminée</string>
+    <string name="label_commentaire">Compte-rendu</string>
+    <string name="hint_commentaire">Travaux réalisés, matériel utilisé…</string>
+    <string name="valider">Valider</string>
+    <string name="erreur_date_heure">Veuillez choisir la date et l\'heure</string>
+    <string name="cloturer_titre">Clôturer l\'intervention</string>
+    <string name="cloturer_message">L\'intervention sera marquée « Terminée » et le signalement passera à « Résolu ». Confirmer ?</string>
+    <string name="intervention_enregistree">Intervention enregistrée</string>
+
+    <!-- Liste interventions -->
+    <string name="titre_interventions">Suivi des interventions</string>
+    <string name="liste_interventions_vide">Aucune intervention.</string>
+    <string name="ligne_intervention">%1$s à %2$s • %3$s • %4$s</string>
+
+    <!-- Eco info -->
+    <string name="titre_eco_info">Qualité de l\'air</string>
+    <string name="eco_intro">Conditions environnementales actuelles sur le campus.</string>
+    <string name="label_temperature">Température</string>
+    <string name="label_humidite">Humidité</string>
+    <string name="label_vent">Vent</string>
+    <string name="label_aqi">Indice qualité de l\'air (AQI européen)</string>
+    <string name="label_conseil">Conseil éco-responsable</string>
+    <string name="btn_actualiser">Actualiser</string>
+    <string name="source_donnees">Données : Open-Meteo.com</string>
+    <string name="erreur_pas_de_connexion">Pas de connexion Internet. Vérifiez votre réseau puis touchez « Actualiser ».</string>
+    <string name="erreur_chargement">Erreur de chargement : %1$s</string>
+    <string name="conseil_inconnu">Données de qualité de l\'air indisponibles.</string>
+    <string name="conseil_bon">Air de bonne qualité : privilégiez la marche ou le vélo pour venir au campus !</string>
+    <string name="conseil_moyen">Qualité de l\'air moyenne : pensez au covoiturage et évitez de laisser tourner les moteurs au parking.</string>
+    <string name="conseil_mauvais">Qualité de l\'air dégradée : limitez les efforts en extérieur et signalez toute source de pollution.</string>
+
+    <!-- Tableaux pour les Spinners -->
+    <string-array name="filtres_statut">
+        <item>Tous</item>
+        <item>Ouvert</item>
+        <item>En cours</item>
+        <item>Résolu</item>
+    </string-array>
+    <string-array name="categories">
+        <item>Déchets / tri sélectif</item>
+        <item>Fuite d\'eau</item>
+        <item>Éclairage / énergie</item>
+        <item>Espaces verts</item>
+        <item>Pollution / nuisance</item>
+        <item>Autre</item>
+    </string-array>
+    <string-array name="agents">
+        <item>Karim (plomberie)</item>
+        <item>Hassan (espaces verts)</item>
+        <item>Nadia (électricité)</item>
+        <item>Équipe propreté</item>
+    </string-array>
+</resources>

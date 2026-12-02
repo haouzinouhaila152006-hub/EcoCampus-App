@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : activity_signalement_form.xml
+ Description : Formulaire de création / modification d'un signalement
+ Responsable(s) :
+  - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Zone photo : FrameLayout (image + texte superposé) -->
+            <FrameLayout
+                android:id="@+id/cadrePhoto"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@drawable/bg_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/ivPhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_photo"
+                    android:padding="2dp"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_photo" />
+
+                <TextView
+                    android:id="@+id/tvPhotoAide"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/photo_ajouter"
+                    android:textColor="@color/texte_secondaire" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_titre" />
+
+            <EditText
+                android:id="@+id/etTitre"
+                style="@style/EcoInput"
+                android:hint="@string/hint_titre"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLength="60" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_categorie" />
+
+            <Spinner
+                android:id="@+id/spCategorie"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_batiment" />
+
+            <Spinner
+                android:id="@+id/spBatiment"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_priorite" />
+
+            <RadioGroup
+                android:id="@+id/rgPriorite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbBasse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/priorite_basse" />
+
+                <RadioButton
+                    android:id="@+id/rbMoyenne"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/priorite_moyenne" />
+
+                <RadioButton
+                    android:id="@+id/rbHaute"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/priorite_haute" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_description" />
+
+            <EditText
+                android:id="@+id/etDescription"
+                style="@style/EcoInput"
+                android:gravity="top|start"
+                android:hint="@string/hint_description"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+
+            <TextView
+                style="@style/EcoLabel"
+                android:text="@string/label_date" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnChoisirDate"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_choisir_date" />
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/cbNotifier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:checked="true"
+                android:text="@string/cb_notifier" />
+
+            <Button
+                android:id="@+id/btnEnregistrer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/enregistrer" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

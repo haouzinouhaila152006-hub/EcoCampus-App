@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : bg_header.xml
+ Description : Ressource shape - bandeau dégradé de l'accueil
+ Responsable(s) :
+  - Nom Prénom
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="135"
+        android:startColor="@color/primary"
+        android:endColor="@color/secondary" />
+    <corners android:radius="16dp" />
+</shape>

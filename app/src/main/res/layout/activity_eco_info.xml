@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : activity_eco_info.xml
+ Description : Indicateurs environnementaux (API REST) avec ProgressBar
+ Responsable(s) :
+  - Nom Prénom
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/eco_intro"
+                android:textColor="@color/texte_secondaire" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="32dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvErreur"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:textColor="@color/erreur"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/blocResultats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_card"
+                    android:padding="12dp"
+                    android:stretchColumns="1">
+
+                    <TableRow android:paddingTop="6dp" android:paddingBottom="6dp">
+                        <TextView android:text="@string/label_temperature" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvTemperature" android:gravity="end" android:textSize="18sp" />
+                    </TableRow>
+
+                    <TableRow android:paddingTop="6dp" android:paddingBottom="6dp">
+                        <TextView android:text="@string/label_humidite" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvHumidite" android:gravity="end" android:textSize="18sp" />
+                    </TableRow>
+
+                    <TableRow android:paddingTop="6dp" android:paddingBottom="6dp">
+                        <TextView android:text="@string/label_vent" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvVent" android:gravity="end" android:textSize="18sp" />
+                    </TableRow>
+                </TableLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_aqi"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvAqi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/primary"
+                        android:textSize="40sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvParticules"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/texte_secondaire" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/EcoLabel"
+                    android:text="@string/label_conseil" />
+
+                <TextView
+                    android:id="@+id/tvConseil"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:padding="12dp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnActualiser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/btn_actualiser" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:text="@string/source_donnees"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
