@@ -4,7 +4,7 @@
  Fichier : strings.xml
  Description : Textes centralisés de l'application
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <resources>
     <string name="app_name">EcoCampus</string>
@@ -40,7 +40,12 @@
     <string name="label_profil">Je suis :</string>
     <string name="profil_etudiant">Étudiant / Personnel</string>
     <string name="profil_agent">Agent technique</string>
+    <string name="connexion_titre">Connexion</string>
+    <string name="connexion_sous_titre">Accédez à votre espace EcoCampus</string>
+    <string name="profil_etudiant_court">Étudiant/Personnel</string>
+    <string name="pied_login">EMSI • Développement mobile • 2026-2027</string>
     <string name="se_souvenir">Se souvenir de moi</string>
+    <string name="afficher_mot_de_passe">Afficher le mot de passe</string>
     <string name="se_connecter">Se connecter</string>
     <string name="erreur_email">Adresse e-mail invalide</string>
     <string name="erreur_mot_de_passe">Le mot de passe doit contenir au moins 6 caractères</string>
@@ -52,6 +57,19 @@
     <string name="stat_en_cours">En cours</string>
     <string name="stat_resolus">Résolus</string>
     <string name="acces_rapides">Accès rapides</string>
+    <string name="sous_nouveau">Déclarer un problème</string>
+    <string name="sous_signalements">Tous les signalements</string>
+    <string name="sous_interventions">Planning des travaux</string>
+    <string name="sous_eco_info">Météo et air du campus</string>
+    <string name="mes_signalements">Mes signalements</string>
+    <string name="sous_mes_signalements">Vos déclarations</string>
+    <string name="suivi_demandes">Suivi de mes demandes</string>
+    <string name="sous_suivi_demandes">Interventions prévues</string>
+    <string name="mes_stats">Mes signalements</string>
+    <string name="demandes_etudiants">Demandes des étudiants</string>
+    <string name="sous_demandes_etudiants">Signalements à traiter</string>
+    <string name="par_auteur">%1$s • par %2$s</string>
+    <string name="espace_agent">Espace agent technique</string>
     <string name="btn_nouveau_signalement">Nouveau signalement</string>
     <string name="btn_signalements">Signalements</string>
     <string name="btn_interventions">Interventions</string>
@@ -60,7 +78,16 @@
     <!-- Liste des signalements -->
     <string name="titre_signalements">Signalements</string>
     <string name="label_filtre">Statut :</string>
+    <string name="menu_trier">Trier</string>
+    <string name="trier_titre">Trier les signalements</string>
+    <string-array name="choix_tri">
+        <item>Plus récents d\'abord</item>
+        <item>Priorité (haute d\'abord)</item>
+        <item>Titre (A → Z)</item>
+    </string-array>
     <string name="liste_vide">Aucun signalement pour ce filtre.</string>
+    <string name="liste_vide_etudiant">Vous n\'avez encore aucun signalement.\nTouchez + pour en déclarer un.</string>
+    <string name="suivi_vide_etudiant">Aucune intervention prévue pour vos signalements.</string>
     <string name="categorie_batiment">%1$s • %2$s</string>
     <string name="date_priorite">%1$s • Priorité %2$s</string>
     <string name="supprimer_confirmation">Supprimer définitivement le signalement « %1$s » et ses interventions ?</string>
@@ -76,6 +103,9 @@
     <string name="photo_ajouter">Touchez pour prendre une photo</string>
     <string name="photo_changer">Touchez pour changer la photo</string>
     <string name="label_titre">Titre</string>
+    <string name="section_probleme">Le problème</string>
+    <string name="section_lieu">Lieu et date</string>
+    <string name="section_qui_quand">Qui et quand ?</string>
     <string name="hint_titre">Ex : Poubelle de tri pleine</string>
     <string name="label_categorie">Catégorie</string>
     <string name="label_batiment">Lieu / bâtiment</string>
@@ -89,6 +119,13 @@
     <string name="btn_choisir_date">Choisir</string>
     <string name="cb_notifier">Me notifier de l\'avancement</string>
     <string name="enregistrer">Enregistrer</string>
+    <string name="label_position">Position GPS</string>
+    <string name="position_aucune">Position non définie (le bâtiment sera utilisé)</string>
+    <string name="btn_position">Ma position</string>
+    <string name="position_recherche">Recherche de la position…</string>
+    <string name="position_valeur">%1$.5f, %2$.5f</string>
+    <string name="position_refusee">Permission de localisation refusée : la position du bâtiment sera utilisée.</string>
+    <string name="position_desactivee">Activez la localisation du téléphone pour obtenir votre position.</string>
     <string name="enregistrer_modifications">Enregistrer les modifications</string>
     <string name="erreur_titre">Le titre doit contenir au moins 3 caractères</string>
     <string name="erreur_priorite">Veuillez choisir une priorité</string>
@@ -127,10 +164,16 @@
     <string name="cloturer_titre">Clôturer l\'intervention</string>
     <string name="cloturer_message">L\'intervention sera marquée « Terminée » et le signalement passera à « Résolu ». Confirmer ?</string>
     <string name="intervention_enregistree">Intervention enregistrée</string>
+    <string name="canal_nom">Suivi des interventions</string>
+    <string name="canal_description">Avancement des interventions sur vos signalements</string>
+    <string name="notif_titre">Intervention : %1$s</string>
 
     <!-- Liste interventions -->
     <string name="titre_interventions">Suivi des interventions</string>
     <string name="liste_interventions_vide">Aucune intervention.</string>
+    <string name="choisir_signalement">Signalement à traiter</string>
+    <string name="aucun_signalement_a_traiter">Aucun signalement à traiter : tout est résolu !</string>
+    <string name="cd_nouvelle_intervention">Planifier une intervention</string>
     <string name="ligne_intervention">%1$s à %2$s • %3$s • %4$s</string>
 
     <!-- Eco info -->
@@ -144,7 +187,9 @@
     <string name="btn_actualiser">Actualiser</string>
     <string name="source_donnees">Données : Open-Meteo.com</string>
     <string name="erreur_pas_de_connexion">Pas de connexion Internet. Vérifiez votre réseau puis touchez « Actualiser ».</string>
+    <string name="erreur_serveur_injoignable">Impossible de joindre le service météo. Vérifiez que le téléphone est connecté à Internet (Wi-Fi ou données mobiles), puis touchez « Actualiser ».</string>
     <string name="erreur_chargement">Erreur de chargement : %1$s</string>
+    <string name="connexion_retablie">Connexion rétablie : mise à jour des données…</string>
     <string name="conseil_inconnu">Données de qualité de l\'air indisponibles.</string>
     <string name="conseil_bon">Air de bonne qualité : privilégiez la marche ou le vélo pour venir au campus !</string>
     <string name="conseil_moyen">Qualité de l\'air moyenne : pensez au covoiturage et évitez de laisser tourner les moteurs au parking.</string>

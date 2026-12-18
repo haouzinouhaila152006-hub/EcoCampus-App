@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : bg_avatar.xml
+ Description : Cercle semi-transparent de l'avatar (initiale) sur l'accueil
+ Responsable(s) :
+  - Haouzi Nouhaila
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/blanc_transparent" />
+    <stroke android:width="2dp" android:color="@color/blanc" />
+</shape>

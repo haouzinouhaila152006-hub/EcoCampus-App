@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : menu_liste.xml
+ Description : Action « Trier » affichée dans la Toolbar de la liste des signalements
+ Responsable(s) :
+  - Haouzi Nouhaila
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_trier"
+        android:icon="@drawable/ic_sort"
+        android:title="@string/menu_trier"
+        app:showAsAction="ifRoom" />
+</menu>

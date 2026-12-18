@@ -3,7 +3,7 @@
  * Fichier : Intervention.java
  * Description : Modèle d'une intervention planifiée pour traiter un signalement
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Hammouchi Hafssa
  */
 package com.emsi.ecocampus.model;
 

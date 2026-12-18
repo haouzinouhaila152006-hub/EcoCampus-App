@@ -4,7 +4,7 @@
  Fichier : activity_detail_signalement.xml
  Description : Détail d'un signalement (TableLayout pour les informations)
  Responsable(s) :
-  - Nom Prénom
+  - Hammouchi Hafssa
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

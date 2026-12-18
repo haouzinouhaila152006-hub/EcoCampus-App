@@ -2,15 +2,23 @@
  * Projet : EcoCampus - Gestion écologique du campus
  * Fichier : SignalementFormActivity.java
  * Description : Formulaire de création / modification d'un signalement
- *               (Spinner, RadioGroup, CheckBox, DatePickerDialog, photo via Intent implicite).
+ *               (Spinner, RadioGroup, CheckBox, DatePickerDialog, photo via Intent implicite,
+ *               position GPS via l'API de géolocalisation LocationManager).
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Haouzi Nouhaila
  */
 package com.emsi.ecocampus;
 
+import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Looper;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
@@ -29,6 +37,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
 
 import com.emsi.ecocampus.data.DataRepository;
 import com.emsi.ecocampus.model.Signalement;
@@ -45,19 +54,23 @@ public class SignalementFormActivity extends BaseActivity {
 
     private static final String ETAT_DATE = "etat_date";
     private static final String ETAT_PHOTO = "etat_photo";
+    private static final String ETAT_LAT = "etat_lat";
+    private static final String ETAT_LON = "etat_lon";
 
     private EditText etTitre, etDescription;
     private Spinner spCategorie, spBatiment;
     private RadioGroup rgPriorite;
     private CheckBox cbNotifier;
-    private TextView tvDate, tvPhotoAide;
+    private TextView tvDate, tvPhotoAide, tvPosition;
     private ImageView ivPhoto;
 
     private String dateChoisie;   // jj/mm/aaaa
     private String photoPath;
     private Signalement signalementEdite; // null en mode création
+    private Double latitude, longitude;   // position GPS (null = pas encore obtenue)
 
     private ActivityResultLauncher<Intent> lanceurPhoto;
+    private ActivityResultLauncher<String[]> lanceurPermissionPosition;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +86,8 @@ public class SignalementFormActivity extends BaseActivity {
         tvDate = findViewById(R.id.tvDate);
         tvPhotoAide = findViewById(R.id.tvPhotoAide);
         ivPhoto = findViewById(R.id.ivPhoto);
+        tvPosition = findViewById(R.id.tvPosition);
+        Button btnPosition = findViewById(R.id.btnPosition);
         Button btnDate = findViewById(R.id.btnChoisirDate);
         Button btnEnregistrer = findViewById(R.id.btnEnregistrer);
 
@@ -101,12 +116,31 @@ public class SignalementFormActivity extends BaseActivity {
         findViewById(R.id.cadrePhoto).setOnClickListener(v -> prendrePhoto());
 
         btnDate.setOnClickListener(v -> choisirDate());
+
+        // Géolocalisation : demande de permission à l'exécution
+        lanceurPermissionPosition = registerForActivityResult(
+                new ActivityResultContracts.RequestMultiplePermissions(), resultats -> {
+                    if (aPermissionPosition()) {
+                        localiser();
+                    } else {
+                        Toast.makeText(this, R.string.position_refusee, Toast.LENGTH_LONG).show();
+                    }
+                });
+        btnPosition.setOnClickListener(v -> {
+            if (aPermissionPosition()) {
+                localiser();
+            } else {
+                lanceurPermissionPosition.launch(new String[]{
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION});
+            }
+        });
         btnEnregistrer.setOnClickListener(v -> enregistrer());
 
         // Mode modification ?
         long id = getIntent().getLongExtra(Session.EXTRA_SIGNALEMENT_ID, -1);
         if (id != -1) {
-            signalementEdite = DataRepository.getInstance().getSignalement(id);
+            signalementEdite = DataRepository.getInstance(this).getSignalement(id);
         }
         if (signalementEdite != null) {
             configurerToolbar(getString(R.string.titre_modifier_signalement), true);
@@ -126,6 +160,11 @@ public class SignalementFormActivity extends BaseActivity {
             photoPath = savedInstanceState.getString(ETAT_PHOTO);
             tvDate.setText(dateChoisie);
             afficherPhoto();
+            if (savedInstanceState.containsKey(ETAT_LAT)) {
+                latitude = savedInstanceState.getDouble(ETAT_LAT);
+                longitude = savedInstanceState.getDouble(ETAT_LON);
+                afficherPosition();
+            }
         }
     }
 
@@ -134,6 +173,10 @@ public class SignalementFormActivity extends BaseActivity {
         super.onSaveInstanceState(outState);
         outState.putString(ETAT_DATE, dateChoisie);
         outState.putString(ETAT_PHOTO, photoPath);
+        if (latitude != null) {
+            outState.putDouble(ETAT_LAT, latitude);
+            outState.putDouble(ETAT_LON, longitude);
+        }
     }
 
     private void remplirFormulaire(Signalement s) {
@@ -149,6 +192,9 @@ public class SignalementFormActivity extends BaseActivity {
         tvDate.setText(dateChoisie);
         photoPath = s.getPhotoPath();
         afficherPhoto();
+        latitude = s.getLatitude();
+        longitude = s.getLongitude();
+        afficherPosition();
     }
 
     private void selectionner(Spinner spinner, List<String> valeurs, String valeur) {
@@ -198,6 +244,69 @@ public class SignalementFormActivity extends BaseActivity {
         }
     }
 
+    // ----------------------------------------------------------- Géolocalisation
+    private boolean aPermissionPosition() {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED
+                || ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @SuppressLint("MissingPermission") // la permission est vérifiée avant l'appel
+    private void localiser() {
+        LocationManager lm = (LocationManager) getSystemService(LOCATION_SERVICE);
+        if (lm == null) return;
+
+        boolean gps = lm.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        boolean reseau = lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+        if (!gps && !reseau) {
+            Toast.makeText(this, R.string.position_desactivee, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        // 1) Dernière position connue (immédiate)
+        Location derniere = null;
+        if (gps) derniere = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+        if (derniere == null && reseau) derniere = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+        if (derniere != null) {
+            majPosition(derniere);
+        } else {
+            tvPosition.setText(R.string.position_recherche);
+        }
+
+        // 2) Une nouvelle mesure, puis on arrête l'écoute
+        String fournisseur = gps ? LocationManager.GPS_PROVIDER : LocationManager.NETWORK_PROVIDER;
+        lm.requestLocationUpdates(fournisseur, 0, 0, new LocationListener() {
+            @Override
+            public void onLocationChanged(Location location) {
+                majPosition(location);
+                lm.removeUpdates(this);
+            }
+
+            // Méthodes à redéfinir pour les anciennes versions d'Android (API < 30)
+            @Override
+            public void onStatusChanged(String provider, int status, Bundle extras) { }
+
+            @Override
+            public void onProviderEnabled(String provider) { }
+
+            @Override
+            public void onProviderDisabled(String provider) { }
+        }, Looper.getMainLooper());
+    }
+
+    private void majPosition(Location location) {
+        latitude = location.getLatitude();
+        longitude = location.getLongitude();
+        afficherPosition();
+    }
+
+    private void afficherPosition() {
+        if (latitude != null && longitude != null) {
+            tvPosition.setText(getString(R.string.position_valeur, latitude, longitude));
+        }
+    }
+
     private void enregistrer() {
         String titre = etTitre.getText().toString().trim();
         String description = etDescription.getText().toString().trim();
@@ -232,12 +341,18 @@ public class SignalementFormActivity extends BaseActivity {
         s.setSuiviNotifie(cbNotifier.isChecked());
         s.setDate(dateChoisie);
         s.setPhotoPath(photoPath);
-        // Étape API : remplacer par la position GPS réelle de l'appareil
-        double[] coord = DataRepository.getCoordonnees(s.getBatiment());
-        s.setLatitude(coord[0]);
-        s.setLongitude(coord[1]);
+        if (latitude != null) {
+            // Position GPS réelle de l'appareil
+            s.setLatitude(latitude);
+            s.setLongitude(longitude);
+        } else {
+            // Sinon : coordonnées approximatives du bâtiment choisi
+            double[] coord = DataRepository.getCoordonnees(s.getBatiment());
+            s.setLatitude(coord[0]);
+            s.setLongitude(coord[1]);
+        }
 
-        DataRepository repo = DataRepository.getInstance();
+        DataRepository repo = DataRepository.getInstance(this);
         if (signalementEdite != null) {
             repo.modifierSignalement(s);
             Toast.makeText(this, R.string.signalement_modifie, Toast.LENGTH_SHORT).show();

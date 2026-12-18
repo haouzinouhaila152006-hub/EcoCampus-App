@@ -4,14 +4,15 @@
  * Description : Indicateurs environnementaux du campus via l'API REST Open-Meteo (sans clé).
  *               Appel réseau dans un thread secondaire (ExecutorService), ProgressBar,
  *               traitement du JSON et gestion des erreurs de connexion.
+ *               Un BroadcastReceiver (ConnectiviteReceiver) relance le chargement
+ *               automatiquement quand la connexion Internet revient.
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Hammouchi Hafssa
  */
 package com.emsi.ecocampus;
 
 import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkCapabilities;
+import android.content.IntentFilter;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -20,6 +21,9 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.core.content.ContextCompat;
 
 import org.json.JSONObject;
 
@@ -48,6 +52,8 @@ public class EcoInfoActivity extends BaseActivity {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private ProgressBar progressBar;
+    private ConnectiviteReceiver receiver;
+    private boolean enErreurReseau = false;
     private LinearLayout blocResultats;
     private TextView tvErreur, tvTemperature, tvHumidite, tvVent, tvAqi, tvParticules, tvConseil;
 
@@ -70,13 +76,38 @@ public class EcoInfoActivity extends BaseActivity {
 
         btnActualiser.setOnClickListener(v -> charger());
         charger();
+
+        // BroadcastReceiver : réagit au retour de la connexion
+        receiver = new ConnectiviteReceiver(connecte -> {
+            if (connecte && enErreurReseau) {
+                Toast.makeText(this, R.string.connexion_retablie, Toast.LENGTH_SHORT).show();
+                charger();
+            }
+        });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Enregistrement dynamique du récepteur pendant que l'écran est visible
+        ContextCompat.registerReceiver(this, receiver,
+                new IntentFilter(android.net.ConnectivityManager.CONNECTIVITY_ACTION),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        unregisterReceiver(receiver);
     }
 
     private void charger() {
-        if (!estConnecte()) {
+        if (!ConnectiviteReceiver.estConnecte(this)) {
+            enErreurReseau = true;
             afficherErreur(getString(R.string.erreur_pas_de_connexion));
             return;
         }
+        enErreurReseau = false;
         progressBar.setVisibility(View.VISIBLE);
         blocResultats.setVisibility(View.GONE);
         tvErreur.setVisibility(View.GONE);
@@ -97,7 +128,17 @@ public class EcoInfoActivity extends BaseActivity {
                 // Retour sur le thread principal pour mettre à jour l'interface
                 mainHandler.post(() -> afficherResultats(temperature, humidite, vent, aqi, pm10, pm25));
             } catch (Exception e) {
-                mainHandler.post(() -> afficherErreur(getString(R.string.erreur_chargement, e.getMessage())));
+                mainHandler.post(() -> {
+                    enErreurReseau = true;
+                    // Message compréhensible selon le type d'erreur réseau
+                    if (e instanceof java.net.UnknownHostException
+                            || e instanceof java.net.SocketTimeoutException
+                            || e instanceof java.net.ConnectException) {
+                        afficherErreur(getString(R.string.erreur_serveur_injoignable));
+                    } else {
+                        afficherErreur(getString(R.string.erreur_chargement, e.getMessage()));
+                    }
+                });
             }
         });
     }
@@ -146,12 +187,6 @@ public class EcoInfoActivity extends BaseActivity {
         tvErreur.setText(message);
     }
 
-    private boolean estConnecte() {
-        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm == null) return false;
-        NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
-        return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-    }
 
     @Override
     protected void onDestroy() {

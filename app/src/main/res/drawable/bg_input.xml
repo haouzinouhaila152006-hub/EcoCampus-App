@@ -4,7 +4,7 @@
  Fichier : bg_input.xml
  Description : Ressource shape - fond des champs de saisie
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">

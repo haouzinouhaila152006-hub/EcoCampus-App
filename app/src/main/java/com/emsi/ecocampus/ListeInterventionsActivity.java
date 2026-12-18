@@ -1,69 +1,121 @@
 /*
  * Projet : EcoCampus - Gestion écologique du campus
  * Fichier : ListeInterventionsActivity.java
- * Description : Suivi des interventions (ListView + ArrayAdapter simple_list_item_2 avec getView()).
+ * Description : Suivi des interventions lues dans SQLite et affichées dans une ListView
+ *               avec un SimpleCursorAdapter (layout de ligne personnalisé item_intervention).
+ *               Agent technique : met à jour une intervention ou en planifie une nouvelle (+).
+ *               Étudiant / Personnel : consultation seule (ouvre le signalement concerné).
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Hammouchi Hafssa
  */
 package com.emsi.ecocampus;
 
 import android.content.Intent;
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
+import android.widget.SimpleCursorAdapter;
 
-import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 
 import com.emsi.ecocampus.data.DataRepository;
-import com.emsi.ecocampus.model.Intervention;
+import com.emsi.ecocampus.data.DatabaseHelper;
+import com.emsi.ecocampus.model.Signalement;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ListeInterventionsActivity extends BaseActivity {
 
-    private final ArrayList<Intervention> donnees = new ArrayList<>();
-    private ArrayAdapter<Intervention> adapter;
+    private SimpleCursorAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_liste_interventions);
-        configurerToolbar(getString(R.string.titre_interventions), true);
+        configurerToolbar(getString(Session.estAgent() ? R.string.titre_interventions : R.string.suivi_demandes), true);
 
         ListView lv = findViewById(R.id.lvInterventions);
-        lv.setEmptyView(findViewById(R.id.tvVide));
+        TextView tvVide = findViewById(R.id.tvVide);
+        if (!Session.estAgent()) tvVide.setText(R.string.suivi_vide_etudiant);
+        lv.setEmptyView(tvVide);
 
-        // simple_list_item_2 : text1 = titre (via toString()), text2 rempli dans getView()
-        adapter = new ArrayAdapter<Intervention>(this, android.R.layout.simple_list_item_2,
-                android.R.id.text1, donnees) {
-            @NonNull
-            @Override
-            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-                View ligne = super.getView(position, convertView, parent);
-                Intervention i = donnees.get(position);
-                TextView text2 = ligne.findViewById(android.R.id.text2);
-                text2.setText(getString(R.string.ligne_intervention, i.getDate(), i.getHeure(),
-                        i.getAgent(), i.getStatut()));
-                return ligne;
-            }
-        };
+        // Colonnes du Cursor (from) -> TextView de la ligne (to)
+        String[] from = {DatabaseHelper.COL_TITRE_SIGNALEMENT, DatabaseHelper.COL_DETAILS};
+        int[] to = {R.id.tvInterTitre, R.id.tvInterDetails};
+
+        Cursor cursor = DataRepository.getInstance(this).afficherInterventions();
+        adapter = new SimpleCursorAdapter(this, R.layout.item_intervention,
+                cursor, from, to, 0);
         lv.setAdapter(adapter);
 
+        // Avec un CursorAdapter, le paramètre id correspond à la colonne _id
         lv.setOnItemClickListener((parent, view, position, id) -> {
-            Intent intent = new Intent(this, InterventionFormActivity.class);
-            intent.putExtra(Session.EXTRA_INTERVENTION_ID, donnees.get(position).getId());
-            startActivity(intent);
+            if (Session.estAgent()) {
+                // Agent : mise à jour de l'intervention
+                Intent intent = new Intent(this, InterventionFormActivity.class);
+                intent.putExtra(Session.EXTRA_INTERVENTION_ID, id);
+                startActivity(intent);
+            } else {
+                // Étudiant / Personnel : consultation du signalement concerné
+                Cursor c = (Cursor) parent.getItemAtPosition(position);
+                long signalementId = c.getLong(c.getColumnIndexOrThrow(DatabaseHelper.COL_SIGNALEMENT_ID));
+                Intent intent = new Intent(this, DetailSignalementActivity.class);
+                intent.putExtra(Session.EXTRA_SIGNALEMENT_ID, signalementId);
+                startActivity(intent);
+            }
         });
+
+        // Bouton + réservé à l'agent technique
+        FloatingActionButton fab = findViewById(R.id.fabNouvelleIntervention);
+        fab.setVisibility(Session.estAgent() ? View.VISIBLE : View.GONE);
+        fab.setOnClickListener(v -> choisirSignalementATraiter());
+    }
+
+    /** AlertDialog avec la liste des signalements non résolus. */
+    private void choisirSignalementATraiter() {
+        List<Signalement> aTraiter = new ArrayList<>();
+        for (Signalement s : DataRepository.getInstance(this).getTousLesSignalements("Tous")) {
+            if (!Signalement.STATUT_RESOLU.equals(s.getStatut())) aTraiter.add(s);
+        }
+        if (aTraiter.isEmpty()) {
+            Toast.makeText(this, R.string.aucun_signalement_a_traiter, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] titres = new String[aTraiter.size()];
+        for (int i = 0; i < aTraiter.size(); i++) {
+            Signalement s = aTraiter.get(i);
+            titres[i] = s.getTitre() + " — " + s.getBatiment() + " (" + s.getPriorite() + ")";
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.choisir_signalement)
+                .setItems(titres, (dialog, position) -> {
+                    Intent intent = new Intent(this, InterventionFormActivity.class);
+                    intent.putExtra(Session.EXTRA_SIGNALEMENT_ID, aTraiter.get(position).getId());
+                    startActivity(intent);
+                })
+                .setNegativeButton(R.string.annuler, null)
+                .show();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        donnees.clear();
-        donnees.addAll(DataRepository.getInstance().getInterventions());
-        adapter.notifyDataSetChanged();
+        actualiserListe();
+    }
+
+    /** Nouveau SELECT puis remplacement du Cursor (changeCursor ferme l'ancien). */
+    private void actualiserListe() {
+        adapter.changeCursor(DataRepository.getInstance(this).afficherInterventions());
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        adapter.changeCursor(null); // ferme le dernier Cursor
     }
 }

@@ -2,11 +2,13 @@
 <!--
  Projet : EcoCampus - Gestion écologique du campus
  Fichier : activity_login.xml
- Description : Interface graphique de connexion (ScrollView + LinearLayout)
+ Description : Interface de connexion : bandeau dégradé, carte de connexion superposée,
+               champs Material (TextInputLayout), profil en boutons segmentés (RadioGroup).
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fond"
@@ -15,62 +17,108 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:orientation="vertical">
 
-        <ImageView
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:layout_marginTop="24dp"
-            android:contentDescription="@string/cd_logo"
-            android:src="@drawable/ic_leaf" />
+        <!-- Bandeau -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:background="@drawable/bg_header_login"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="40dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textColor="@color/primary_dark"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            <ImageView
+                android:id="@+id/ivLogo"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:background="@drawable/bg_cercle_blanc"
+                android:contentDescription="@string/cd_logo"
+                android:elevation="6dp"
+                android:padding="18dp"
+                android:src="@drawable/ic_leaf" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="@string/slogan"
-            android:textColor="@color/texte_secondaire" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/app_name"
+                android:textColor="@color/blanc"
+                android:textSize="30sp"
+                android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="@string/slogan"
+                android:textColor="@color/blanc" />
+        </LinearLayout>
+
+        <!-- Carte de connexion superposée au bandeau (marge négative) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="-48dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_section"
+            android:elevation="6dp"
             android:orientation="vertical"
             android:padding="20dp">
 
             <TextView
-                style="@style/EcoLabel"
-                android:layout_marginTop="0dp"
-                android:text="@string/label_email" />
-
-            <EditText
-                android:id="@+id/etEmail"
-                style="@style/EcoInput"
-                android:autofillHints="emailAddress"
-                android:hint="@string/hint_email"
-                android:inputType="textEmailAddress" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/connexion_titre"
+                android:textColor="@color/texte_principal"
+                android:textSize="22sp"
+                android:textStyle="bold" />
 
             <TextView
-                style="@style/EcoLabel"
-                android:text="@string/label_mot_de_passe" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="@string/connexion_sous_titre"
+                android:textColor="@color/texte_secondaire" />
 
-            <EditText
-                android:id="@+id/etMotDePasse"
-                style="@style/EcoInput"
-                android:autofillHints="password"
-                android:hint="@string/hint_mot_de_passe"
-                android:inputType="textPassword" />
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/EcoChamp"
+                android:hint="@string/label_email"
+                app:startIconDrawable="@drawable/ic_mail">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/EcoChamp"
+                android:hint="@string/label_mot_de_passe"
+                app:helperText="@string/hint_mot_de_passe"
+                app:startIconDrawable="@drawable/ic_lock">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMotDePasse"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="password"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swAfficherMdp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/afficher_mot_de_passe"
+                android:textColor="@color/texte_secondaire" />
 
             <TextView
                 style="@style/EcoLabel"
@@ -80,19 +128,19 @@
                 android:id="@+id/rgProfil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="-4dp"
+                android:layout_marginEnd="-4dp"
                 android:checkedButton="@+id/rbEtudiant"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbEtudiant"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/profil_etudiant" />
+                    style="@style/EcoSegment"
+                    android:text="@string/profil_etudiant_court" />
 
                 <RadioButton
                     android:id="@+id/rbAgent"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    style="@style/EcoSegment"
                     android:text="@string/profil_agent" />
             </RadioGroup>
 
@@ -105,10 +153,19 @@
 
             <Button
                 android:id="@+id/btnConnexion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                style="@style/EcoBoutonPrincipal"
+                android:layout_marginTop="12dp"
                 android:text="@string/se_connecter" />
         </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="@string/pied_login"
+            android:textColor="@color/texte_secondaire"
+            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

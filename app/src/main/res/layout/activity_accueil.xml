@@ -2,9 +2,10 @@
 <!--
  Projet : EcoCampus - Gestion écologique du campus
  Fichier : activity_accueil.xml
- Description : Tableau de bord (ConstraintLayout, LinearLayout, TableLayout)
+ Description : Tableau de bord : bandeau, indicateurs (TableLayout) et grille de cartes
+               d'accès rapide (ConstraintLayout avec chaînes horizontales).
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -34,28 +35,73 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Bandeau de bienvenue -->
-            <LinearLayout
+            <!-- Bandeau de bienvenue (FrameLayout : feuille décorative superposée au texte) -->
+            <FrameLayout
+                android:id="@+id/bandeau"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_header"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:background="@drawable/bg_header">
 
-                <TextView
-                    android:id="@+id/tvBienvenue"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/blanc"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                <ImageView
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="8dp"
+                    android:alpha="0.25"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_leaf"
+                    app:tint="@color/blanc" />
 
-                <TextView
-                    android:id="@+id/tvProfil"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/blanc" />
-            </LinearLayout>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="20dp">
+
+                    <!-- Avatar : initiale de l'utilisateur -->
+                    <TextView
+                        android:id="@+id/tvAvatar"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@drawable/bg_avatar"
+                        android:gravity="center"
+                        android:textColor="@color/blanc"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvBienvenue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/blanc"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvProfil"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/blanc" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/slogan"
+                        android:textColor="@color/blanc"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
 
             <!-- Indicateurs : TableLayout 1 ligne x 3 colonnes -->
             <TableLayout
@@ -67,8 +113,12 @@
                 <TableRow>
 
                     <LinearLayout
+                        android:id="@+id/carteOuverts"
                         android:layout_margin="4dp"
                         android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="12dp">
@@ -84,12 +134,17 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/stat_ouverts" />
+                            android:text="@string/stat_ouverts"
+                            android:textColor="@color/texte_secondaire" />
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/carteEnCours"
                         android:layout_margin="4dp"
                         android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="12dp">
@@ -105,12 +160,17 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/stat_en_cours" />
+                            android:text="@string/stat_en_cours"
+                            android:textColor="@color/texte_secondaire" />
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/carteResolus"
                         android:layout_margin="4dp"
                         android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="12dp">
@@ -126,42 +186,130 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/stat_resolus" />
+                            android:text="@string/stat_resolus"
+                            android:textColor="@color/texte_secondaire" />
                     </LinearLayout>
                 </TableRow>
             </TableLayout>
 
             <TextView
+                android:id="@+id/tvTitreAcces"
                 style="@style/EcoLabel"
                 android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
                 android:text="@string/acces_rapides"
                 android:textSize="16sp" />
 
-            <Button
-                android:id="@+id/btnNouveauSignalement"
+            <!-- Grille 2 x 2 : ConstraintLayout + chaînes horizontales (chainStyle spread) -->
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="@string/btn_nouveau_signalement" />
+                android:layout_height="wrap_content">
 
-            <Button
-                android:id="@+id/btnSignalements"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/btn_signalements" />
+                <LinearLayout
+                    android:id="@+id/carteNouveau"
+                    style="@style/EcoCarteAcces"
+                    android:layout_marginEnd="6dp"
+                    app:layout_constraintEnd_toStartOf="@id/carteSignalements"
+                    app:layout_constraintHorizontal_chainStyle="spread"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-            <Button
-                android:id="@+id/btnInterventions"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/btn_interventions" />
+                    <ImageView
+                        style="@style/EcoIconeCarte"
+                        android:backgroundTint="@color/fond_icone"
+                        android:src="@drawable/ic_add_alert"
+                        app:tint="@color/primary" />
 
-            <Button
-                android:id="@+id/btnEcoInfo"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/btn_eco_info" />
+                    <TextView
+                        android:id="@+id/tvCarteNouveau"
+                        style="@style/EcoTexteCarte"
+                        android:text="@string/btn_nouveau_signalement" />
+
+                    <TextView
+                        android:id="@+id/tvSousNouveau"
+                        style="@style/EcoSousTexteCarte"
+                        android:text="@string/sous_nouveau" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/carteSignalements"
+                    style="@style/EcoCarteAcces"
+                    android:layout_marginStart="6dp"
+                    app:layout_goneMarginStart="0dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/carteNouveau"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        style="@style/EcoIconeCarte"
+                        android:backgroundTint="@color/teal_clair"
+                        android:src="@drawable/ic_list"
+                        app:tint="@color/teal" />
+
+                    <TextView
+                        android:id="@+id/tvCarteSignalements"
+                        style="@style/EcoTexteCarte"
+                        android:text="@string/btn_signalements" />
+
+                    <TextView
+                        android:id="@+id/tvSousSignalements"
+                        style="@style/EcoSousTexteCarte"
+                        android:text="@string/sous_signalements" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/carteInterventions"
+                    style="@style/EcoCarteAcces"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="6dp"
+                    app:layout_constraintEnd_toStartOf="@id/carteEcoInfo"
+                    app:layout_constraintHorizontal_chainStyle="spread"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/carteSignalements">
+
+                    <ImageView
+                        style="@style/EcoIconeCarte"
+                        android:backgroundTint="@color/orange_clair"
+                        android:src="@drawable/ic_build"
+                        app:tint="@color/orange" />
+
+                    <TextView
+                        android:id="@+id/tvCarteInterventions"
+                        style="@style/EcoTexteCarte"
+                        android:text="@string/btn_interventions" />
+
+                    <TextView
+                        android:id="@+id/tvSousInterventions"
+                        style="@style/EcoSousTexteCarte"
+                        android:text="@string/sous_interventions" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/carteEcoInfo"
+                    style="@style/EcoCarteAcces"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/carteInterventions"
+                    app:layout_constraintTop_toBottomOf="@id/carteSignalements">
+
+                    <ImageView
+                        style="@style/EcoIconeCarte"
+                        android:backgroundTint="@color/bleu_clair"
+                        android:src="@drawable/ic_air"
+                        app:tint="@color/bleu" />
+
+                    <TextView
+                        android:id="@+id/tvCarteEcoInfo"
+                        style="@style/EcoTexteCarte"
+                        android:text="@string/btn_eco_info" />
+
+                    <TextView
+                        android:id="@+id/tvSousEcoInfo"
+                        style="@style/EcoSousTexteCarte"
+                        android:text="@string/sous_eco_info" />
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

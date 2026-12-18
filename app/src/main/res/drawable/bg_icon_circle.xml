@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : bg_icon_circle.xml
+ Description : Ressource shape - cercle clair derrière les icônes
+ Responsable(s) :
+  - Haouzi Nouhaila
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/fond_icone" />
+</shape>

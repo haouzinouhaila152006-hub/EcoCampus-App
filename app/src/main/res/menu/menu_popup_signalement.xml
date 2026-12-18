@@ -4,7 +4,7 @@
  Fichier : menu_popup_signalement.xml
  Description : PopupMenu associé à chaque ligne de la liste des signalements
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

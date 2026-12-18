@@ -4,7 +4,7 @@
  Fichier : activity_eco_info.xml
  Description : Indicateurs environnementaux (API REST) avec ProgressBar
  Responsable(s) :
-  - Nom Prénom
+  - Hammouchi Hafssa
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

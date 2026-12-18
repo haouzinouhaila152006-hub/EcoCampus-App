@@ -4,7 +4,7 @@
  Fichier : view_toolbar.xml
  Description : Toolbar réutilisée (include) dans toutes les activités sauf le login
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -15,4 +15,5 @@
     android:elevation="4dp"
     android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
     app:popupTheme="@style/ThemeOverlay.Material3.Light"
+    app:titleTextAppearance="@style/EcoTitreToolbar"
     app:titleTextColor="@color/blanc" />

@@ -4,7 +4,7 @@
  * Description : Détail d'un signalement, interventions liées, Intents implicites
  *               (carte, partage) et accès à la planification d'une intervention.
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Hammouchi Hafssa
  */
 package com.emsi.ecocampus;
 
@@ -14,6 +14,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -60,7 +61,7 @@ public class DetailSignalementActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        signalement = DataRepository.getInstance().getSignalement(signalementId);
+        signalement = DataRepository.getInstance(this).getSignalement(signalementId);
         if (signalement == null) { // supprimé entre-temps
             Toast.makeText(this, R.string.signalement_introuvable, Toast.LENGTH_SHORT).show();
             finish();
@@ -91,7 +92,7 @@ public class DetailSignalementActivity extends BaseActivity {
         }
 
         // Interventions liées
-        List<Intervention> liste = DataRepository.getInstance().getInterventionsDuSignalement(signalementId);
+        List<Intervention> liste = DataRepository.getInstance(this).getInterventionsDuSignalement(signalementId);
         TextView tvInterventions = findViewById(R.id.tvInterventions);
         if (liste.isEmpty()) {
             tvInterventions.setText(R.string.aucune_intervention);
@@ -106,7 +107,10 @@ public class DetailSignalementActivity extends BaseActivity {
         }
 
         // Un signalement résolu ne peut plus recevoir d'intervention
-        findViewById(R.id.btnPlanifier).setEnabled(!Signalement.STATUT_RESOLU.equals(signalement.getStatut()));
+        // Seul un agent technique planifie une intervention, et pas sur un signalement résolu
+        boolean peutPlanifier = Session.estAgent()
+                && !Signalement.STATUT_RESOLU.equals(signalement.getStatut());
+        findViewById(R.id.btnPlanifier).setVisibility(peutPlanifier ? View.VISIBLE : View.GONE);
     }
 
     /** Intent implicite : ouvre le lieu dans une application de cartes. */

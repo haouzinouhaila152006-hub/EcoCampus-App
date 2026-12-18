@@ -4,7 +4,7 @@
  Fichier : activity_liste_signalements.xml
  Description : Liste des signalements avec filtre (Spinner), ListView et bouton flottant (FrameLayout)
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -54,7 +54,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:divider="@android:color/transparent"
-            android:dividerHeight="8dp"
+            android:dividerHeight="10dp"
             android:padding="12dp"
             android:paddingBottom="88dp" />
 
@@ -63,8 +63,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:drawablePadding="12dp"
+            android:gravity="center"
+            android:padding="24dp"
             android:text="@string/liste_vide"
-            android:textColor="@color/texte_secondaire" />
+            android:textColor="@color/texte_secondaire"
+            app:drawableTopCompat="@drawable/ic_list" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fabAjouter"

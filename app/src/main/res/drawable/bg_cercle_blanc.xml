@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : bg_cercle_blanc.xml
+ Description : Cercle blanc (logo de connexion)
+ Responsable(s) :
+  - Haouzi Nouhaila
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/blanc" />
+</shape>

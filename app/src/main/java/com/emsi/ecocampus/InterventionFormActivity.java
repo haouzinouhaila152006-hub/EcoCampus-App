@@ -4,7 +4,7 @@
  * Description : Planification / mise à jour d'une intervention
  *               (Spinner agent, DatePickerDialog, TimePickerDialog, RadioGroup statut, AlertDialog).
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Hammouchi Hafssa
  */
 package com.emsi.ecocampus;
 
@@ -58,7 +58,7 @@ public class InterventionFormActivity extends BaseActivity {
         agentAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spAgent.setAdapter(agentAdapter);
 
-        DataRepository repo = DataRepository.getInstance();
+        DataRepository repo = DataRepository.getInstance(this);
         long interventionId = getIntent().getLongExtra(Session.EXTRA_INTERVENTION_ID, -1);
         if (interventionId != -1) {
             interventionEditee = repo.getIntervention(interventionId);
@@ -155,9 +155,15 @@ public class InterventionFormActivity extends BaseActivity {
         i.setStatut(statut);
         i.setCommentaire(etCommentaire.getText().toString().trim());
 
-        DataRepository repo = DataRepository.getInstance();
+        DataRepository repo = DataRepository.getInstance(this);
         if (interventionEditee != null) repo.modifierIntervention(i);
         else repo.ajouterIntervention(i);
+
+        // API Notifications : prévenir du changement de statut si l'auteur l'a demandé
+        if (signalement.isSuiviNotifie()) {
+            NotificationHelper.notifierIntervention(this, signalement.getId(),
+                    signalement.getTitre(), statut);
+        }
 
         Toast.makeText(this, R.string.intervention_enregistree, Toast.LENGTH_SHORT).show();
         setResult(RESULT_OK);

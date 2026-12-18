@@ -2,11 +2,13 @@
 <!--
  Projet : EcoCampus - Gestion écologique du campus
  Fichier : activity_intervention_form.xml
- Description : Formulaire de planification / mise à jour d'une intervention
+ Description : Formulaire de planification / mise à jour d'une intervention (sections,
+               champs Material, statut en boutons segmentés).
  Responsable(s) :
-  - Nom Prénom
+  - Hammouchi Hafssa
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fond"
@@ -23,105 +25,136 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/tvSignalementConcerne"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
-                android:padding="12dp"
-                android:textColor="@color/texte_principal"
-                android:textStyle="bold" />
-
-            <TextView
-                style="@style/EcoLabel"
-                android:text="@string/label_agent" />
-
-            <Spinner
-                android:id="@+id/spAgent"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_input" />
-
-            <TextView
-                style="@style/EcoLabel"
-                android:text="@string/label_date_heure" />
-
+            <!-- Signalement concerné -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/EcoSection"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btnDateIntervention"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:text="@string/btn_date" />
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_icon_circle"
+                    android:backgroundTint="@color/orange_clair"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_build"
+                    app:tint="@color/orange" />
 
-                <Button
-                    android:id="@+id/btnHeureIntervention"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                <TextView
+                    android:id="@+id/tvSignalementConcerne"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
-                    android:text="@string/btn_heure" />
+                    android:textColor="@color/texte_principal"
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <TextView
-                style="@style/EcoLabel"
-                android:text="@string/label_statut" />
+            <!-- Qui et quand -->
+            <LinearLayout style="@style/EcoSection">
 
-            <RadioGroup
-                android:id="@+id/rgStatut"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                <TextView
+                    style="@style/EcoTitreSection"
+                    android:text="@string/section_qui_quand" />
 
-                <RadioButton
-                    android:id="@+id/rbPlanifiee"
-                    android:layout_width="0dp"
+                <TextView
+                    style="@style/EcoLabel"
+                    android:text="@string/label_agent" />
+
+                <Spinner
+                    android:id="@+id/spAgent"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_input" />
+
+                <TextView
+                    style="@style/EcoLabel"
+                    android:text="@string/label_date_heure" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/statut_planifiee" />
+                    android:orientation="horizontal">
 
-                <RadioButton
-                    android:id="@+id/rbEnCours"
-                    android:layout_width="0dp"
+                    <Button
+                        android:id="@+id/btnDateIntervention"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/btn_date"
+                        app:icon="@drawable/ic_event" />
+
+                    <Button
+                        android:id="@+id/btnHeureIntervention"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/btn_heure" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Avancement -->
+            <LinearLayout style="@style/EcoSection">
+
+                <TextView
+                    style="@style/EcoTitreSection"
+                    android:text="@string/label_statut" />
+
+                <RadioGroup
+                    android:id="@+id/rgStatut"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/statut_en_cours" />
+                    android:layout_marginStart="-4dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="-4dp"
+                    android:orientation="horizontal">
 
-                <RadioButton
-                    android:id="@+id/rbTerminee"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/statut_terminee" />
-            </RadioGroup>
+                    <RadioButton
+                        android:id="@+id/rbPlanifiee"
+                        style="@style/EcoSegment"
+                        android:text="@string/statut_planifiee" />
 
-            <TextView
-                style="@style/EcoLabel"
-                android:text="@string/label_commentaire" />
+                    <RadioButton
+                        android:id="@+id/rbEnCours"
+                        style="@style/EcoSegment"
+                        android:text="@string/statut_en_cours" />
 
-            <EditText
-                android:id="@+id/etCommentaire"
-                style="@style/EcoInput"
-                android:gravity="top|start"
-                android:hint="@string/hint_commentaire"
-                android:importantForAutofill="no"
-                android:inputType="textMultiLine|textCapSentences"
-                android:minLines="3" />
+                    <RadioButton
+                        android:id="@+id/rbTerminee"
+                        style="@style/EcoSegment"
+                        android:text="@string/statut_terminee" />
+                </RadioGroup>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/EcoChamp"
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/label_commentaire"
+                    app:startIconDrawable="@drawable/ic_notes">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCommentaire"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top|start"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minLines="3" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnValider"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                style="@style/EcoBoutonPrincipal"
+                android:layout_marginTop="18dp"
                 android:text="@string/valider" />
         </LinearLayout>
     </ScrollView>

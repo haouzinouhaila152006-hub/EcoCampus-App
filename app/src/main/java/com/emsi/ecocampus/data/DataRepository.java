@@ -1,29 +1,29 @@
 /*
  * Projet : EcoCampus - Gestion écologique du campus
  * Fichier : DataRepository.java
- * Description : Source de données unique de l'application.
- *               Étape TP1 : données fictives en mémoire (ArrayList).
- *               Étape suivante : remplacer le contenu des méthodes par des appels SQLite,
- *               sans modifier les activités.
+ * Description : Point d'accès unique aux données pour les activités.
+ *               Les données sont stockées dans SQLite via DatabaseHelper :
+ *               elles sont conservées après la fermeture de l'application.
+ *               Contient aussi la règle métier : le statut d'un signalement
+ *               suit l'avancement de son intervention.
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Hammouchi Hafssa
  */
 package com.emsi.ecocampus.data;
 
+import android.content.Context;
+import android.database.Cursor;
+
+import com.emsi.ecocampus.Session;
 import com.emsi.ecocampus.model.Intervention;
 import com.emsi.ecocampus.model.Signalement;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class DataRepository {
 
     private static DataRepository instance;
-
-    private final ArrayList<Signalement> signalements = new ArrayList<>();
-    private final ArrayList<Intervention> interventions = new ArrayList<>();
-    private long nextSignalementId = 1;
-    private long nextInterventionId = 1;
+    private final DatabaseHelper databaseHelper;
 
     /** Bâtiments du campus et coordonnées GPS approximatives (à adapter à votre campus). */
     public static final String[] BATIMENTS = {
@@ -35,38 +35,15 @@ public class DataRepository {
             {33.5905, -7.6042}, {33.5893, -7.6045}, {33.5888, -7.6036}, {33.5908, -7.6028}
     };
 
-    public static synchronized DataRepository getInstance() {
+    public static synchronized DataRepository getInstance(Context context) {
         if (instance == null) {
-            instance = new DataRepository();
+            instance = new DataRepository(context.getApplicationContext());
         }
         return instance;
     }
 
-    private DataRepository() {
-        chargerDonneesFictives();
-    }
-
-    private void chargerDonneesFictives() {
-        ajouterSignalement(new Signalement(0, "Poubelle de tri débordante", "Déchets / tri sélectif",
-                BATIMENTS[4], "Moyenne", "Le conteneur à plastique déborde depuis deux jours.",
-                "24/11/2026", Signalement.STATUT_OUVERT, "Sara", COORDONNEES[4][0], COORDONNEES[4][1]));
-        ajouterSignalement(new Signalement(0, "Fuite d'eau aux sanitaires", "Fuite d'eau",
-                BATIMENTS[1], "Haute", "Robinet qui coule en continu au 1er étage.",
-                "25/11/2026", Signalement.STATUT_EN_COURS, "Youssef", COORDONNEES[1][0], COORDONNEES[1][1]));
-        ajouterSignalement(new Signalement(0, "Lumières allumées la nuit", "Éclairage / énergie",
-                BATIMENTS[0], "Moyenne", "L'amphi 2 reste éclairé toute la nuit.",
-                "26/11/2026", Signalement.STATUT_OUVERT, "Imane", COORDONNEES[0][0], COORDONNEES[0][1]));
-        ajouterSignalement(new Signalement(0, "Arrosage défectueux", "Espaces verts",
-                BATIMENTS[6], "Basse", "Un arroseur automatique est cassé près de l'entrée.",
-                "20/11/2026", Signalement.STATUT_RESOLU, "Omar", COORDONNEES[6][0], COORDONNEES[6][1]));
-        ajouterSignalement(new Signalement(0, "Climatisation fenêtres ouvertes", "Éclairage / énergie",
-                BATIMENTS[2], "Basse", "Clim en marche avec les fenêtres ouvertes au labo C3.",
-                "27/11/2026", Signalement.STATUT_OUVERT, "Sara", COORDONNEES[2][0], COORDONNEES[2][1]));
-
-        ajouterIntervention(new Intervention(0, 2, "Fuite d'eau aux sanitaires", "Karim (plomberie)",
-                "28/11/2026", "09:30", Intervention.STATUT_EN_COURS, "Joint à remplacer."));
-        ajouterIntervention(new Intervention(0, 4, "Arrosage défectueux", "Hassan (espaces verts)",
-                "21/11/2026", "14:00", Intervention.STATUT_TERMINEE, "Arroseur remplacé."));
+    private DataRepository(Context context) {
+        databaseHelper = new DatabaseHelper(context);
     }
 
     // ------------------------------------------------------------ Bâtiments
@@ -78,108 +55,77 @@ public class DataRepository {
     }
 
     // ------------------------------------------------------------ Signalements (CRUD)
-    public List<Signalement> getSignalements() {
-        return new ArrayList<>(signalements);
+    /** null pour l'agent (tout voir), le nom de l'utilisateur pour un étudiant / personnel. */
+    private static String auteurFiltre() {
+        return Session.estAgent() ? null : Session.nom;
     }
 
-    /** Filtre par statut ; "Tous" ou null retourne tout. */
+    /** Signalements visibles par l'utilisateur connecté. */
     public List<Signalement> getSignalementsParStatut(String statut) {
-        if (statut == null || statut.equals("Tous")) return getSignalements();
-        ArrayList<Signalement> resultat = new ArrayList<>();
-        for (Signalement s : signalements) {
-            if (s.getStatut().equals(statut)) resultat.add(s);
-        }
-        return resultat;
+        return databaseHelper.getSignalementsParStatut(statut, auteurFiltre());
+    }
+
+    /** Tous les signalements (agent : choix d'un signalement à traiter). */
+    public List<Signalement> getTousLesSignalements(String statut) {
+        return databaseHelper.getSignalementsParStatut(statut, null);
     }
 
     public Signalement getSignalement(long id) {
-        for (Signalement s : signalements) {
-            if (s.getId() == id) return s;
-        }
-        return null;
+        return databaseHelper.getSignalement(id);
     }
 
     public long ajouterSignalement(Signalement s) {
-        s.setId(nextSignalementId++);
-        signalements.add(0, s); // le plus récent en premier
-        return s.getId();
+        long id = databaseHelper.ajouterSignalement(s);
+        s.setId(id);
+        return id;
     }
 
-    public void modifierSignalement(Signalement modifie) {
-        for (int i = 0; i < signalements.size(); i++) {
-            if (signalements.get(i).getId() == modifie.getId()) {
-                signalements.set(i, modifie);
-                // garder le titre à jour dans les interventions liées
-                for (Intervention it : interventions) {
-                    if (it.getSignalementId() == modifie.getId()) it.setTitreSignalement(modifie.getTitre());
-                }
-                return;
-            }
-        }
+    public void modifierSignalement(Signalement s) {
+        databaseHelper.modifierSignalement(s);
     }
 
     public void supprimerSignalement(long id) {
-        signalements.removeIf(s -> s.getId() == id);
-        interventions.removeIf(i -> i.getSignalementId() == id);
+        databaseHelper.supprimerSignalement(id);
     }
 
     public int compterParStatut(String statut) {
-        return getSignalementsParStatut(statut).size();
+        return databaseHelper.compterParStatut(statut, auteurFiltre());
     }
 
     // ------------------------------------------------------------ Interventions (CRUD)
-    public List<Intervention> getInterventions() {
-        return new ArrayList<>(interventions);
+    /** Cursor destiné au SimpleCursorAdapter de ListeInterventionsActivity. */
+    public Cursor afficherInterventions() {
+        return databaseHelper.afficherInterventions(auteurFiltre());
     }
 
     public List<Intervention> getInterventionsDuSignalement(long signalementId) {
-        ArrayList<Intervention> resultat = new ArrayList<>();
-        for (Intervention i : interventions) {
-            if (i.getSignalementId() == signalementId) resultat.add(i);
-        }
-        return resultat;
+        return databaseHelper.getInterventionsDuSignalement(signalementId);
     }
 
     public Intervention getIntervention(long id) {
-        for (Intervention i : interventions) {
-            if (i.getId() == id) return i;
-        }
-        return null;
+        return databaseHelper.getIntervention(id);
     }
 
     public long ajouterIntervention(Intervention i) {
-        i.setId(nextInterventionId++);
-        interventions.add(0, i);
+        long id = databaseHelper.ajouterIntervention(i);
+        i.setId(id);
         synchroniserStatut(i);
-        return i.getId();
+        return id;
     }
 
-    public void modifierIntervention(Intervention modifiee) {
-        for (int k = 0; k < interventions.size(); k++) {
-            if (interventions.get(k).getId() == modifiee.getId()) {
-                interventions.set(k, modifiee);
-                synchroniserStatut(modifiee);
-                return;
-            }
-        }
+    public void modifierIntervention(Intervention i) {
+        databaseHelper.modifierIntervention(i);
+        synchroniserStatut(i);
     }
 
     public void supprimerIntervention(long id) {
-        interventions.removeIf(i -> i.getId() == id);
+        databaseHelper.supprimerIntervention(id);
     }
 
     /** Le statut du signalement suit l'avancement de son intervention. */
     private void synchroniserStatut(Intervention i) {
-        Signalement s = getSignalement(i.getSignalementId());
-        if (s == null) return;
-        switch (i.getStatut()) {
-            case Intervention.STATUT_TERMINEE:
-                s.setStatut(Signalement.STATUT_RESOLU);
-                break;
-            case Intervention.STATUT_EN_COURS:
-            case Intervention.STATUT_PLANIFIEE:
-                s.setStatut(Signalement.STATUT_EN_COURS);
-                break;
-        }
+        String statut = Intervention.STATUT_TERMINEE.equals(i.getStatut())
+                ? Signalement.STATUT_RESOLU : Signalement.STATUT_EN_COURS;
+        databaseHelper.modifierStatutSignalement(i.getSignalementId(), statut);
     }
 }

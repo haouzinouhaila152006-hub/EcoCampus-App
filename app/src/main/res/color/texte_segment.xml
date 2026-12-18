@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EcoCampus - Gestion écologique du campus
+ Fichier : texte_segment.xml
+ Description : Couleur du texte des boutons segmentés (RadioButton coché / non coché)
+ Responsable(s) :
+  - Haouzi Nouhaila
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/blanc" android:state_checked="true" />
+    <item android:color="@color/primary_dark" />
+</selector>

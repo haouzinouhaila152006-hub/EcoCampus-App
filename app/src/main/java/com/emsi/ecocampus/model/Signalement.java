@@ -3,7 +3,7 @@
  * Fichier : Signalement.java
  * Description : Modèle d'un signalement écologique (problème constaté sur le campus)
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Haouzi Nouhaila
  */
 package com.emsi.ecocampus.model;
 

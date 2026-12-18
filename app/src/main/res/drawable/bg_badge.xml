@@ -4,7 +4,7 @@
  Fichier : bg_badge.xml
  Description : Ressource shape - badge de statut (couleur modifiée en Java selon le statut)
  Responsable(s) :
-  - Nom Prénom
+  - Haouzi Nouhaila
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">

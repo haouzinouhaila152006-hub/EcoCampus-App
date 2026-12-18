@@ -4,13 +4,20 @@
  Fichier : AndroidManifest.xml
  Description : Déclaration des activités, permissions et activité de démarrage
  Responsable(s) :
-  - Nom Prénom
+  - Hammouchi Hafssa
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Appel de l'API REST et vérification de la connexion -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Géolocalisation (position du problème signalé) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Notifications de suivi des interventions (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"

@@ -1,9 +1,10 @@
 /*
  * Projet : EcoCampus - Gestion écologique du campus
  * Fichier : LoginActivity.java
- * Description : Interface de connexion (saisie, validation, choix du profil)
+ * Description : Interface de connexion (saisie, validation, choix du profil,
+ *               Switch pour afficher le mot de passe)
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Haouzi Nouhaila
  */
 package com.emsi.ecocampus;
 
@@ -11,6 +12,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.util.Patterns;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -19,6 +22,7 @@ import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -33,6 +37,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        Marges.appliquer(this);
 
         etEmail = findViewById(R.id.etEmail);
         etMotDePasse = findViewById(R.id.etMotDePasse);
@@ -46,6 +51,22 @@ public class LoginActivity extends AppCompatActivity {
         if (!emailMemorise.isEmpty()) {
             etEmail.setText(emailMemorise);
             cbSeSouvenir.setChecked(true);
+        }
+
+        // Switch : afficher / masquer le mot de passe
+        SwitchCompat swAfficherMdp = findViewById(R.id.swAfficherMdp);
+        swAfficherMdp.setOnCheckedChangeListener((bouton, coche) -> {
+            etMotDePasse.setTransformationMethod(coche
+                    ? HideReturnsTransformationMethod.getInstance()
+                    : PasswordTransformationMethod.getInstance());
+            etMotDePasse.setSelection(etMotDePasse.getText().length());
+        });
+
+        // Animation simple du logo à l'ouverture
+        if (savedInstanceState == null) {
+            findViewById(R.id.ivLogo).setScaleX(0.6f);
+            findViewById(R.id.ivLogo).setScaleY(0.6f);
+            findViewById(R.id.ivLogo).animate().scaleX(1f).scaleY(1f).setDuration(500).start();
         }
 
         btnConnexion.setOnClickListener(v -> seConnecter());
@@ -85,8 +106,7 @@ public class LoginActivity extends AppCompatActivity {
         else editor.remove(PREF_EMAIL);
         editor.apply();
 
-        Session.nom = nom;
-        Session.profil = profil;
+        Session.enregistrer(this, nom, profil);
 
         Toast.makeText(this, getString(R.string.bienvenue, nom), Toast.LENGTH_SHORT).show();
 

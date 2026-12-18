@@ -4,7 +4,7 @@
  * Description : Adaptateur personnalisé (ArrayAdapter) d'une ligne de signalement,
  *               avec badge de statut coloré et PopupMenu (Modifier / Supprimer).
  * Responsable(s) :
- *  - Nom Prénom
+ *  - Haouzi Nouhaila
  */
 package com.emsi.ecocampus.adapter;
 
@@ -36,11 +36,13 @@ public class SignalementAdapter extends ArrayAdapter<Signalement> {
     }
 
     private final OnActionListener listener;
+    private final boolean modifiable; // false pour l'agent : lecture seule + nom de l'auteur
 
     public SignalementAdapter(@NonNull Context context, @NonNull List<Signalement> donnees,
-                              OnActionListener listener) {
+                              OnActionListener listener, boolean modifiable) {
         super(context, R.layout.item_signalement, donnees);
         this.listener = listener;
+        this.modifiable = modifiable;
     }
 
     @NonNull
@@ -59,17 +61,25 @@ public class SignalementAdapter extends ArrayAdapter<Signalement> {
         TextView tvDate = ligne.findViewById(R.id.tvDate);
         TextView tvStatut = ligne.findViewById(R.id.tvStatut);
         ImageButton btnPlus = ligne.findViewById(R.id.btnPlus);
+        View vPriorite = ligne.findViewById(R.id.vPriorite);
+        ligne.setClipToOutline(true); // la bande suit les coins arrondis de la carte
 
         tvTitre.setText(s.getTitre());
         tvSousTitre.setText(getContext().getString(R.string.categorie_batiment, s.getCategorie(), s.getBatiment()));
-        tvDate.setText(getContext().getString(R.string.date_priorite, s.getDate(), s.getPriorite()));
+        String infos = getContext().getString(R.string.date_priorite, s.getDate(), s.getPriorite());
+        if (!modifiable) infos = getContext().getString(R.string.par_auteur, infos, s.getAuteur());
+        tvDate.setText(infos);
+        btnPlus.setVisibility(modifiable ? View.VISIBLE : View.GONE);
         tvStatut.setText(s.getStatut());
 
         // Couleur du badge selon le statut (le fond est une ressource <shape>)
         GradientDrawable fond = (GradientDrawable) tvStatut.getBackground().mutate();
         fond.setColor(ContextCompat.getColor(getContext(), couleurStatut(s.getStatut())));
-        // Couleur de l'icône selon la priorité
-        ivIcone.setColorFilter(ContextCompat.getColor(getContext(), couleurPriorite(s.getPriorite())));
+        // Icône selon la catégorie, couleur selon la priorité
+        ivIcone.setImageResource(iconeCategorie(s.getCategorie()));
+        int couleur = ContextCompat.getColor(getContext(), couleurPriorite(s.getPriorite()));
+        ivIcone.setColorFilter(couleur);
+        vPriorite.setBackgroundColor(couleur);
 
         btnPlus.setOnClickListener(v -> {
             PopupMenu popup = new PopupMenu(getContext(), v);
@@ -87,6 +97,17 @@ public class SignalementAdapter extends ArrayAdapter<Signalement> {
             popup.show();
         });
         return ligne;
+    }
+
+    /** Icône associée à chaque catégorie de signalement. */
+    public static int iconeCategorie(String categorie) {
+        if (categorie == null) return R.drawable.ic_info;
+        if (categorie.startsWith("Déchets")) return R.drawable.ic_delete;
+        if (categorie.startsWith("Fuite")) return R.drawable.ic_water;
+        if (categorie.startsWith("Éclairage")) return R.drawable.ic_bulb;
+        if (categorie.startsWith("Espaces")) return R.drawable.ic_leaf;
+        if (categorie.startsWith("Pollution")) return R.drawable.ic_air;
+        return R.drawable.ic_info;
     }
 
     public static int couleurStatut(String statut) {
